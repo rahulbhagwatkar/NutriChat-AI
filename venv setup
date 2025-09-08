@@ -1,0 +1,4 @@
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass // Temporary ExecutionPolicy
+
+& "D:/NutriChat AI/chatbot/Scripts/Activate.ps1" // Activation
+
