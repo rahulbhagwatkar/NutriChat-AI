@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriChat - Your Personal Nutrition & Fitness Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-card">
+                <!-- Logo and Branding -->
+                <div class="brand-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h1 class="brand-name">NutriChat</h1>
+                    <p class="brand-tagline">Your Personal Nutrition & Fitness Assistant</p>
+                </div>
+
+                <!-- Login Form -->
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <div class="input-container">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" placeholder="Email Address" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="Password" required>
+                            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <span class="btn-text">Sign In</span>
+                        <i class="fas fa-arrow-right btn-icon"></i>
+                    </button>
+
+                    <div class="divider">
+                        <span>or</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            Continue with Google
+                        </button>
+                        <button type="button" class="social-btn apple-btn">
+                            <i class="fab fa-apple"></i>
+                            Continue with Apple
+                        </button>
+                    </div>
+
+                    <div class="signup-link">
+                        <p>Don't have an account? <a href="#" id="signupLink">Sign up here</a></p>
+                    </div>
+                    
+                    <div class="dashboard-access">
+                        <p>Already have an account? <a href="dashboard.html" class="dashboard-link">Go to Dashboard</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Registration Modal -->
+        <div class="modal-overlay" id="registrationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Create Your NutriChat Profile</h2>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="registrationForm">
+                        <!-- Core User Profile -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> Core User Profile</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emailPhone">Email/Phone Number</label>
+                                    <input type="text" id="emailPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword">Password</label>
+                                <input type="password" id="regPassword" required>
+                            </div>
+                        </div>
+
+                        <!-- Biometric Data -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-heartbeat"></i> Biometric Data</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">Age</label>
+                                    <input type="number" id="age" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight">Weight (kg)</label>
+                                    <input type="number" id="weight" step="0.1" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="height">Height (cm)</label>
+                                    <input type="number" id="height" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender</label>
+                                    <select id="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="bmi-display">
+                                <div class="bmi-result">
+                                    <span class="bmi-label">BMI:</span>
+                                    <span class="bmi-value" id="bmiValue">--</span>
+                                    <span class="bmi-category" id="bmiCategory"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lifestyle & Goals -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-target"></i> Lifestyle & Goals</h3>
+                            <div class="form-group">
+                                <label for="primaryGoal">Primary Goal</label>
+                                <select id="primaryGoal" required>
+                                    <option value="">Select Your Goal</option>
+                                    <option value="weight-loss">Weight Loss</option>
+                                    <option value="weight-gain">Weight Gain</option>
+                                    <option value="muscle-gain">Muscle Gain</option>
+                                    <option value="maintenance">Weight Maintenance</option>
+                                    <option value="general-health">General Health</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="activityLevel">Activity Level</label>
+                                <select id="activityLevel" required>
+                                    <option value="">Select Activity Level</option>
+                                    <option value="sedentary">Sedentary (Little to no exercise)</option>
+                                    <option value="lightly-active">Lightly Active (Light exercise 1-3 days/week)</option>
+                                    <option value="moderately-active">Moderately Active (Moderate exercise 3-5 days/week)</option>
+                                    <option value="very-active">Very Active (Hard exercise 6-7 days/week)</option>
+                                    <option value="extremely-active">Extremely Active (Very hard exercise, physical job)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Dietary Restrictions & Preferences -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-utensils"></i> Dietary Restrictions & Preferences</h3>
+                            <div class="form-group">
+                                <label for="dietaryPattern">Core Dietary Pattern</label>
+                                <select id="dietaryPattern" required>
+                                    <option value="">Select Dietary Pattern</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="non-vegetarian">Non-Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="pescatarian">Pescatarian</option>
+                                </select>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <label>Allergies</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="allergies" value="peanuts">
+                                        <span class="checkmark"></span>
+                                        Peanuts
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="allergies" value="dairy">
+                                        <span class="checkmark"></span>
+                                        Dairy
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="allergies" value="eggs">
+                                        <span class="checkmark"></span>
+                                        Eggs
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="allergies" value="shellfish">
+                                        <span class="checkmark"></span>
+                                        Shellfish
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="allergies" value="tree-nuts">
+                                        <span class="checkmark"></span>
+                                        Tree Nuts
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="allergies" value="soy">
+                                        <span class="checkmark"></span>
+                                        Soy
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label>Intolerances</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="intolerances" value="lactose">
+                                        <span class="checkmark"></span>
+                                        Lactose Intolerance
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="intolerances" value="gluten">
+                                        <span class="checkmark"></span>
+                                        Gluten Sensitive
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="intolerances" value="fructose">
+                                        <span class="checkmark"></span>
+                                        Fructose Intolerance
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="healthDiet">Health-Related Diets</label>
+                                <select id="healthDiet">
+                                    <option value="">Select if applicable</option>
+                                    <option value="diabetic">Diabetic Diet</option>
+                                    <option value="pregnant">Pregnancy Diet</option>
+                                    <option value="heart-healthy">Heart Healthy</option>
+                                    <option value="low-sodium">Low Sodium</option>
+                                    <option value="keto">Ketogenic</option>
+                                    <option value="paleo">Paleo</option>
+                                </select>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label>Foods to Exclude</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="exclude" value="fish">
+                                        <span class="checkmark"></span>
+                                        Fish
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="exclude" value="mushroom">
+                                        <span class="checkmark"></span>
+                                        Mushroom
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="exclude" value="spicy">
+                                        <span class="checkmark"></span>
+                                        Spicy Food
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="exclude" value="processed">
+                                        <span class="checkmark"></span>
+                                        Processed Food
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medical Conditions -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-stethoscope"></i> Existing Medical Conditions</h3>
+                            <div class="checkbox-group">
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="diabetes-type1">
+                                        <span class="checkmark"></span>
+                                        Diabetes Type 1
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="diabetes-type2">
+                                        <span class="checkmark"></span>
+                                        Diabetes Type 2
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="thyroid">
+                                        <span class="checkmark"></span>
+                                        Thyroid Issues
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="cholesterol">
+                                        <span class="checkmark"></span>
+                                        High Cholesterol
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="hypertension">
+                                        <span class="checkmark"></span>
+                                        Hypertension
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="heart-disease">
+                                        <span class="checkmark"></span>
+                                        Heart Disease
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="kidney-disease">
+                                        <span class="checkmark"></span>
+                                        Kidney Disease
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="conditions" value="none">
+                                        <span class="checkmark"></span>
+                                        None
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="cancelRegistration">Cancel</button>
+                            <button type="submit" class="btn-primary">Create Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
